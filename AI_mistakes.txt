@@ -1,1 +1,0 @@
-Assumed to use claude api when not directed. 

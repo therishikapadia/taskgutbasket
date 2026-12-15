@@ -10,16 +10,30 @@ import re
 import sys
 
 import ollama
+from dotenv import load_dotenv
+from groq import Groq, RateLimitError
 from rank_bm25 import BM25Okapi
 
 from report import build_report
 
-# Keep MODEL identical in every version so the
-# comparison measures prompt/retrieval changes only.
-MODEL = "qwen3:4b-instruct-2507-q4_K_M"  # local, via Ollama; non-thinking build
-THINK = None  # instruct build has no thinking; don't send the parameter
-MAX_TOKENS = 400  # caps thinking + answer together
-VERSION = "optimized"
+load_dotenv()
+
+# LLM_PROVIDER in .env: "ollama" (default, local Qwen3 4B) or "groq" (gpt-oss-20b, needs GROQ_API_KEY).
+# Keep the model identical in every version so the comparison measures prompt/retrieval changes only.
+PROVIDER = os.getenv("LLM_PROVIDER", "ollama").lower()
+
+if PROVIDER == "groq":
+    MODEL = "openai/gpt-oss-20b"
+    REASONING_EFFORT = "low"  # gpt-oss can't turn reasoning off; low is the minimum
+    MAX_TOKENS = 400  # caps reasoning + answer together
+    VERSION = "optimized_groq"
+    client = Groq()
+else:
+    MODEL = "qwen3:4b-instruct-2507-q4_K_M"  # local, via Ollama; non-thinking build
+    MAX_TOKENS = 400
+    VERSION = "optimized"
+
+MAX_WAIT_S = 20 * 60  # Groq: wait out a rate limit if it frees up within this
 
 
 
@@ -129,20 +143,18 @@ _last_usage = {}
 
 
 def call_llm(system, user):
-    """Call qwen3:4b locally via Ollama once. Returns (answer_text, input_tokens, output_tokens).
+    """Call the LLM once. Returns (answer_text, input_tokens, output_tokens)."""
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
+    ]
+    return _call_groq(messages) if PROVIDER == "groq" else _call_ollama(messages)
 
-    input_tokens = prompt_eval_count; output_tokens = eval_count (includes thinking).
-    """
+
+def _call_ollama(messages):
+    """input_tokens = prompt_eval_count; output_tokens = eval_count."""
     t0 = time.time()
-    response = ollama.chat(
-        model=MODEL,
-        think=THINK,
-        options={"num_predict": MAX_TOKENS},
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": user},
-        ],
-    )
+    response = ollama.chat(model=MODEL, messages=messages, options={"num_predict": MAX_TOKENS})
 
     _last_usage.clear()
     _last_usage.update(
@@ -152,6 +164,39 @@ def call_llm(system, user):
         cached_input_tokens=0,
     )
     return response.message.content or "", response.prompt_eval_count, response.eval_count
+
+
+def _call_groq(messages):
+    """input_tokens = prompt_tokens (incl. cached); output_tokens = completion_tokens (incl. reasoning)."""
+    while True:
+        try:
+            t0 = time.time()  # time only the request that succeeds, not rate-limit waits
+            response = client.chat.completions.create(
+                model=MODEL,
+                reasoning_effort=REASONING_EFFORT,
+                max_completion_tokens=MAX_TOKENS,
+                messages=messages,
+            )
+            break
+        except RateLimitError as e:
+            wait = float(e.response.headers.get("retry-after", MAX_WAIT_S + 1))
+            if wait > MAX_WAIT_S:
+                raise
+            print(f"  rate limited, waiting {wait:.0f}s", flush=True)
+            time.sleep(wait + 1)
+
+    choice = response.choices[0]
+    u = response.usage
+    details = getattr(u, "prompt_tokens_details", None)
+
+    _last_usage.clear()
+    _last_usage.update(
+        model=response.model,
+        finish_reason=choice.finish_reason,
+        latency_s=round(time.time() - t0, 2),
+        cached_input_tokens=getattr(details, "cached_tokens", 0) or 0,
+    )
+    return choice.message.content or "", u.prompt_tokens, u.completion_tokens
 
 
 def answer(question, run=1):
@@ -195,17 +240,23 @@ if __name__ == "__main__":
     def save():
         json.dump(results, open(out_path, "w"), indent=2, ensure_ascii=False)
 
-    call_llm("You are a helpful assistant.", "Hi")  # warm-up: load the model, not saved
+    if PROVIDER != "groq":
+        call_llm("You are a helpful assistant.", "Hi")  # warm-up: load the model, not saved
 
-    for run in range(1, runs + 1):
-        for i, q in enumerate(questions, 1):
-            if (run, q) in done:
-                continue
-            r = answer(q, run)
-            results.append(r)
-            save()
-            print(f"run {run} q{i}: in={r['input_tokens']} out={r['output_tokens']} "
-                  f"{r['latency_s']}s {r['finish_reason']}", flush=True)
+    try:
+        for run in range(1, runs + 1):
+            for i, q in enumerate(questions, 1):
+                if (run, q) in done:
+                    continue
+                r = answer(q, run)
+                results.append(r)
+                save()
+                print(f"run {run} q{i}: in={r['input_tokens']} out={r['output_tokens']} "
+                      f"{r['latency_s']}s {r['finish_reason']}", flush=True)
+    except RateLimitError as e:
+        save()
+        print("\nStopped on Groq rate limit; progress saved. Re-run to resume.\n", e.message)
+        sys.exit(1)
 
     print("done:", len(results), "answers,", runs, "run(s)")
     print(build_report([VERSION]))
