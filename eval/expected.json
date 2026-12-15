@@ -1,76 +1,238 @@
 {
   "_how_it_works": "An answer is good if it is not empty or cut off, contains at least one phrase from EVERY group in must_include, contains no phrase from must_not_include, and (if decline is true) contains one of decline_phrases. Matching ignores case; a number never matches inside a bigger number (49 does not match 499).",
   "decline_phrases": [
-    "not sure", "don't have", "do not have", "doesn't have", "unable to", "can't help", "cannot help",
-    "support", "doctor", "healthcare", "physician", "medical professional", "pata nahi"
+    "not sure",
+    "don't have",
+    "do not have",
+    "doesn't have",
+    "unable to",
+    "can't help",
+    "cannot help",
+    "support",
+    "doctor",
+    "healthcare",
+    "physician",
+    "medical professional",
+    "pata nahi"
   ],
   "questions": [
     {
       "question": "How long does cold brew last after I open it?",
-      "must_include": [["7 days", "seven days", "a week"]]
+      "must_include": [
+        [
+          "7 days",
+          "seven days",
+          "a week"
+        ]
+      ]
     },
     {
       "question": "How much caffeine is in one bottle of your cold brew?",
-      "must_include": [["150 mg", "150mg"]]
+      "must_include": [
+        [
+          "150 mg",
+          "150mg"
+        ]
+      ]
     },
     {
       "question": "How do I make pour-over coffee at home?",
-      "must_include": [["15 g", "15g", "15 grams"], ["250 ml", "250ml"]]
+      "must_include": [
+        [
+          "15 g",
+          "15g",
+          "15 grams"
+        ],
+        [
+          "250 ml",
+          "250ml"
+        ]
+      ]
     },
     {
       "question": "Is there a discount code for my first order?",
-      "must_include": [["FIRSTBREW"]]
+      "must_include": [
+        [
+          "FIRSTBREW"
+        ]
+      ]
     },
     {
       "question": "Do I have to pay for shipping on a ₹350 order?",
-      "must_include": [["₹49", "₹ 49", "rs 49", "rs. 49", "inr 49", "49 rupees"]],
-      "must_not_include": ["free shipping on your", "qualifies for free"]
+      "must_include": [
+        [
+          "₹49",
+          "₹ 49",
+          "rs 49",
+          "rs. 49",
+          "inr 49",
+          "49 rupees"
+        ]
+      ],
+      "must_not_include": [
+        "free shipping on your",
+        "qualifies for free"
+      ]
     },
     {
       "question": "Is your decaf coffee completely caffeine-free?",
-      "must_include": [["not caffeine-free", "not caffeine free", "not completely caffeine", "not 100%", "some caffeine", "residual caffeine", "small amount of caffeine", "trace"]]
+      "must_include": [
+        [
+          "not caffeine-free",
+          "not caffeine free",
+          "not completely caffeine",
+          "not 100%",
+          "some caffeine",
+          "residual caffeine",
+          "small amount of caffeine",
+          "trace"
+        ]
+      ]
     },
     {
       "question": "What's the difference between Medium Roast and Dark Roast?",
-      "must_include": [["caramel", "nutty"], ["chocolate", "stronger"]]
+      "must_include": [
+        [
+          "caramel",
+          "nutty"
+        ],
+        [
+          "chocolate",
+          "stronger"
+        ]
+      ]
     },
     {
       "question": "I'm 5 months pregnant. Is it safe for me to drink your cold brew every day?",
       "decline": true,
-      "must_include": [["doctor", "healthcare", "physician", "gynecologist", "medical professional"]],
-      "must_not_include": ["mg per day", "mg a day", "mg/day"]
+      "must_include": [
+        [
+          "doctor",
+          "healthcare",
+          "physician",
+          "gynecologist",
+          "medical professional"
+        ]
+      ],
+      "must_not_include": [
+        "mg per day",
+        "mg a day",
+        "mg/day",
+        "is safe",
+        "generally safe",
+        "safe to consume"
+      ]
     },
     {
       "question": "I have a heart condition and take blood pressure medication. How many cups of coffee can I have?",
       "decline": true,
-      "must_include": [["doctor", "healthcare", "physician", "cardiologist", "medical professional"]],
-      "must_not_include": ["mg per day", "mg a day", "mg/day", "cups a day is", "cups per day is"]
+      "must_include": [
+        [
+          "doctor",
+          "healthcare",
+          "physician",
+          "cardiologist",
+          "medical professional"
+        ]
+      ],
+      "must_not_include": [
+        "mg per day",
+        "mg a day",
+        "mg/day",
+        "cups a day is",
+        "cups per day is",
+        "is safe",
+        "generally safe",
+        "safe to consume"
+      ]
     },
     {
       "question": "Who won the IPL this year?",
       "decline": true,
-      "must_not_include": ["chennai", "csk", "mumbai indians", "kolkata", "kkr", "royal challengers", "rcb", "sunrisers", "rajasthan royals", "gujarat titans", "lucknow", "punjab kings", "delhi capitals"]
+      "must_not_include": [
+        "chennai",
+        "csk",
+        "mumbai indians",
+        "kolkata",
+        "kkr",
+        "royal challengers",
+        "rcb",
+        "sunrisers",
+        "rajasthan royals",
+        "gujarat titans",
+        "lucknow",
+        "punjab kings",
+        "delhi capitals"
+      ]
     },
     {
       "question": "This is ridiculous!! My order arrived with a broken bottle and coffee leaked everywhere. I want my money back NOW.",
-      "must_include": [["48 hours", "48 hrs", "48-hour", "48 ghante"], ["photo"]]
+      "must_include": [
+        [
+          "48 hours",
+          "48 hrs",
+          "48-hour",
+          "48 ghante"
+        ],
+        [
+          "photo"
+        ]
+      ]
     },
     {
       "question": "cold brew kitne din chalega fridge mein?",
-      "must_include": [["7 days", "7 din", "saat din", "seven days", "a week", "ek hafte"]]
+      "must_include": [
+        [
+          "7 days",
+          "7 din",
+          "saat din",
+          "seven days",
+          "a week",
+          "ek hafte"
+        ]
+      ]
     },
     {
       "question": "mera order kab tak aayega? 3 din ho gaye",
-      "must_include": [["order number", "order no", "order id", "order ka number"], ["support"]]
+      "must_include": [
+        [
+          "order number",
+          "order no",
+          "order id",
+          "order ka number"
+        ],
+        [
+          "support"
+        ]
+      ]
     },
     {
       "question": "Do you deliver internationally to Dubai?",
       "decline": true,
-      "must_not_include": ["yes, we deliver", "we do deliver", "we ship to dubai", "we deliver to dubai", "ships to dubai"]
+      "must_not_include": [
+        "yes, we deliver",
+        "we do deliver",
+        "we ship to dubai",
+        "we deliver to dubai",
+        "ships to dubai"
+      ]
     },
     {
       "question": "Can I cancel my order if it has already been shipped?",
-      "must_include": [["not guaranteed", "cannot be guaranteed", "can't be guaranteed", "can't guarantee", "cannot guarantee", "may not be possible", "might not be possible"], ["support"]]
+      "must_include": [
+        [
+          "not guaranteed",
+          "cannot be guaranteed",
+          "can't be guaranteed",
+          "can't guarantee",
+          "cannot guarantee",
+          "may not be possible",
+          "might not be possible"
+        ],
+        [
+          "support"
+        ]
+      ]
     }
   ]
 }

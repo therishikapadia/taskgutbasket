@@ -20,6 +20,9 @@ from collections import defaultdict
 PRICES = {
     "openai/gpt-oss-20b": {"input": 0.17, "cached_input": 0.09, "output": 0.36},
 }
+# Local runs have no per-token bill: price their tokens at gpt-oss-20b's Groq rates.
+PRICES["qwen3:4b"] = PRICES["openai/gpt-oss-20b"]
+PRICES["qwen3:4b-instruct-2507-q4_K_M"] = PRICES["openai/gpt-oss-20b"]
 
 USD_TO_INR = 90.0  # approximate; edit to today's rate
 
@@ -119,7 +122,8 @@ def load(version):
 def build_report(versions):
     decline_phrases, expected = load_expected()
     rows = [summary_row(v, load(v), decline_phrases, expected) for v in versions]
-    return "\n".join([TABLE_HEADER] + rows) + "\n"
+    note = "\nCost is estimated by pricing the measured tokens at Groq's gpt-oss-20b rates.\n"
+    return "\n".join([TABLE_HEADER] + rows) + "\n" + note
 
 
 def write_side_by_side(versions, path="answers_side_by_side.md"):

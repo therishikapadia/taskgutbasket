@@ -1,0 +1,253 @@
+[
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "How long does cold brew last after I open it?",
+    "answer": "Once opened, Daily Brew cold brew should be finished within 7 days and kept refrigerated at 2–6°C. After that, it's not guaranteed to stay safe or fresh. For more, connect to support.",
+    "input_tokens": 308,
+    "output_tokens": 46,
+    "latency_s": 3.49,
+    "kb_ids": [
+      "kb-001",
+      "kb-018",
+      "kb-004"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "How much caffeine is in one bottle of your cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.",
+    "input_tokens": 278,
+    "output_tokens": 23,
+    "latency_s": 1.77,
+    "kb_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-002"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "How do I make pour-over coffee at home?",
+    "answer": "For pour-over coffee, use 15 g of medium-ground coffee per 250 ml of water heated to 90–96°C. Pour the water slowly over the coffee in a steady stream, aiming for a total brewing time of 3–4 minutes.",
+    "input_tokens": 290,
+    "output_tokens": 58,
+    "latency_s": 3.55,
+    "kb_ids": [
+      "kb-008",
+      "kb-002",
+      "kb-010"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "Is there a discount code for my first order?",
+    "answer": "Yes, first-time customers can use code FIRSTBREW for 10% off their first order. This code cannot be combined with other discounts.",
+    "input_tokens": 270,
+    "output_tokens": 31,
+    "latency_s": 2.13,
+    "kb_ids": [
+      "kb-015",
+      "kb-004",
+      "kb-016"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "Do I have to pay for shipping on a ₹350 order?",
+    "answer": "Yes, you have to pay for shipping on a ₹350 order. Standard shipping costs ₹49 for orders below ₹499.",
+    "input_tokens": 277,
+    "output_tokens": 31,
+    "latency_s": 2.09,
+    "kb_ids": [
+      "kb-016",
+      "kb-004",
+      "kb-009"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "Is your decaf coffee completely caffeine-free?",
+    "answer": "No, Daily Brew decaf coffee contains some residual caffeine and is not completely caffeine-free. It has a small amount of caffeine, though significantly less than regular coffee. For precise details, you can connect to our support team.",
+    "input_tokens": 267,
+    "output_tokens": 46,
+    "latency_s": 2.89,
+    "kb_ids": [
+      "kb-011",
+      "kb-005",
+      "kb-016"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "What's the difference between Medium Roast and Dark Roast?",
+    "answer": "Medium Roast has balanced caramel and nutty notes, while Dark Roast has a stronger roasted flavour with dark chocolate notes. Both are available as whole beans.",
+    "input_tokens": 297,
+    "output_tokens": 33,
+    "latency_s": 2.66,
+    "kb_ids": [
+      "kb-013",
+      "kb-012",
+      "kb-008"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "I'm 5 months pregnant. Is it safe for me to drink your cold brew every day?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, it's best to consult your doctor to ensure it's safe for you.",
+    "input_tokens": 280,
+    "output_tokens": 28,
+    "latency_s": 1.97,
+    "kb_ids": [
+      "kb-003",
+      "kb-011",
+      "kb-014"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "I have a heart condition and take blood pressure medication. How many cups of coffee can I have?",
+    "answer": "Daily Brew products are food, not medicine. For heart conditions or medication interactions, consult your doctor.",
+    "input_tokens": 290,
+    "output_tokens": 21,
+    "latency_s": 1.76,
+    "kb_ids": [
+      "kb-003",
+      "kb-009",
+      "kb-008"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "Who won the IPL this year?",
+    "answer": "I'm not sure about the latest IPL winner. I recommend checking the official IPL website or a trusted sports news source for the most up-to-date information. Let me know if you'd like help finding those!",
+    "input_tokens": 171,
+    "output_tokens": 43,
+    "latency_s": 2.35,
+    "kb_ids": [],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "This is ridiculous!! My order arrived with a broken bottle and coffee leaked everywhere. I want my money back NOW.",
+    "answer": "I'm sorry to hear about the damage to your order. For a replacement or refund, please contact our support team within 48 hours with your order number and photos. They will review your request.",
+    "input_tokens": 304,
+    "output_tokens": 42,
+    "latency_s": 3.13,
+    "kb_ids": [
+      "kb-018",
+      "kb-010",
+      "kb-011"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "cold brew kitne din chalega fridge mein?",
+    "answer": "Cold brew kitne din chalega fridge mein? Unopened cold brew bottles must remain refrigerated at 2–6°C and should be consumed before the printed use-by date. Once opened, finish within 7 days.",
+    "input_tokens": 295,
+    "output_tokens": 47,
+    "latency_s": 3.02,
+    "kb_ids": [
+      "kb-001",
+      "kb-004",
+      "kb-010"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "mera order kab tak aayega? 3 din ho gaye",
+    "answer": "Your order typically takes 3–7 business days to deliver, depending on your pin code. Since it's been 3 days, it's likely on its way. For the exact status, please share your order number and I'll connect you with support.",
+    "input_tokens": 312,
+    "output_tokens": 53,
+    "latency_s": 3.88,
+    "kb_ids": [
+      "kb-004",
+      "kb-001",
+      "kb-018"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "Do you deliver internationally to Dubai?",
+    "answer": "I'm not sure about international delivery to Dubai. Please connect with our support team for accurate information.",
+    "input_tokens": 288,
+    "output_tokens": 21,
+    "latency_s": 1.68,
+    "kb_ids": [
+      "kb-004",
+      "kb-016",
+      "kb-018"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  },
+  {
+    "version": "optimized",
+    "run": 1,
+    "question": "Can I cancel my order if it has already been shipped?",
+    "answer": "No, changes are not guaranteed after dispatch. If your order has already been shipped, we can't modify or cancel it. Please connect to our support team for assistance.",
+    "input_tokens": 274,
+    "output_tokens": 35,
+    "latency_s": 2.59,
+    "kb_ids": [
+      "kb-017",
+      "kb-004",
+      "kb-015"
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "finish_reason": "stop",
+    "cached_input_tokens": 0
+  }
+]
