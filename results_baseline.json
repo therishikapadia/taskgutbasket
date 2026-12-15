@@ -1,0 +1,15 @@
+[
+  {
+    "version": "baseline",
+    "run": 1,
+    "question": "How long does cold brew last after I open it?",
+    "answer": "Cold brew is best kept refrigerated (2–6 °C). Once you’ve opened the bottle, it should be finished within about **7 days** for optimal quality and safety. If you’re unsure or have any other questions, let me know!",
+    "input_tokens": 991,
+    "output_tokens": 139,
+    "latency_s": 1.01,
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "cached_input_tokens": 768,
+    "reasoning_tokens": 80
+  }
+]
