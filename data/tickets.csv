@@ -1,0 +1,21 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-12T09:07:00,whatsapp,mera order abhi tak nahi aaya,open
+T504,9876507492,2026-12-05T17:43:00,email,Where is my coffee? It has been a week.,open
+T505,9876507492,2026-12-13T14:52:00,whatsapp,hello?? any update on my order,open
+T506,9876514663,2026-11-25T13:41:00,whatsapp,bhai order ka status kya hai?,open
+T507,9876549735,2026-12-08T17:55:00,email,"Still waiting for my cold brew, please check.",closed
+T508,9876544057,2026-11-25T14:52:00,whatsapp,when will my beans be delivered,open
+T509,9876571121,2026-12-07T18:58:00,whatsapp,tracking link kaam nahi kar raha,open
+T510,9876507936,2026-11-30T17:11:00,whatsapp,order kab aayega?,open
+T511,9876572667,2026-12-14T13:06:00,whatsapp,order kab aayega?,open
+T512,9876516828,2026-12-07T20:01:00,whatsapp,Can you share tracking for my order?,open
+T513,9876556626,2026-12-08T21:57:00,whatsapp,hello?? any update on my order,open
+T514,9876537777,2026-12-05T21:43:00,whatsapp,Can you share tracking for my order?,open
+T515,9876500942,2026-12-05T11:17:00,email,My order shows shipped but nothing has arrived.,closed
+T516,9876541588,2026-11-25T13:29:00,email,"Still waiting for my cold brew, please check.",closed
+T517,9876537762,2026-12-14T12:49:00,whatsapp,hello?? any update on my order,open
+T518,9876509071,2026-11-30T16:49:00,whatsapp,AWB not updating since 4 days,open
+T519,9876592349,2026-12-14T13:47:00,whatsapp,when will my beans be delivered,closed
+T520,9876599999,2026-12-05T20:52:00,whatsapp,bhai order ka status kya hai?,open
