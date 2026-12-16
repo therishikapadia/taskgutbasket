@@ -5,6 +5,8 @@ Two things live in this repo:
 1. **Brew Buddy chatbot cost comparison.** `baseline.py` (the naive version, which sends the whole knowledge base with every question) vs `optimized.py` (cheaper version). Both answer the same 15 eval questions, and `report.py` compares tokens, cost, latency and answer quality.
 2. **"Where is my order?" (WISMO) tool** for the support team. A small web page to search orders, reply to open tickets and spot delayed shipments.
 
+**Demo video:** https://drive.google.com/file/d/11o_9kUpzFYql696HFMJRnDADZfnKN7-G/view?usp=drive_link
+
 The WISMO tool needs no model and runs in about a minute. The chatbot comparison needs a local model (a ~2.5 GB download).
 
 ---
